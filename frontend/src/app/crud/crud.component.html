@@ -1,0 +1,67 @@
+<div class="section">
+  <h2>📝 Section 1: CRUD Operations</h2>
+  
+  <!-- Success/Error Message -->
+  <div *ngIf="message" class="alert" [ngClass]="messageType === 'success' ? 'alert-success' : 'alert-error'">
+    {{ message }}
+  </div>
+
+  <!-- Form -->
+  <div style="background: #f8f9fa; padding: 20px; border-radius: 4px; margin-bottom: 25px;">
+    <h4 style="margin-bottom: 15px;">{{ isEditing ? '✏️ Edit Student' : '➕ Add New Student' }}</h4>
+    
+    <div class="form-group">
+      <label>Name:</label>
+      <input type="text" [(ngModel)]="studentForm.name" placeholder="Enter name">
+    </div>
+
+    <div class="form-group">
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="studentForm.email" placeholder="Enter email">
+    </div>
+
+    <div class="form-group">
+      <label>Age:</label>
+      <input type="number" [(ngModel)]="studentForm.age" placeholder="Enter age">
+    </div>
+
+    <div>
+      <button *ngIf="!isEditing" (click)="createStudent()" class="btn btn-success">Create Student</button>
+      <button *ngIf="isEditing" (click)="updateStudent()" class="btn btn-primary">Update Student</button>
+      <button *ngIf="isEditing" (click)="resetForm()" class="btn btn-warning">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Student List Table -->
+  <h4 style="margin-bottom: 15px;">📋 Student List ({{ students.length }} students)</h4>
+  
+  <div *ngIf="students.length > 0; else noData">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Age</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let student of students">
+          <td>{{ student.name }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.age }}</td>
+          <td>
+            <button (click)="editStudent(student)" class="btn btn-primary btn-small">Edit</button>
+            <button (click)="deleteStudent(student._id!)" class="btn btn-danger btn-small">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noData>
+    <div class="empty-state">
+      <p>No students yet. Add your first student above!</p>
+    </div>
+  </ng-template>
+</div>

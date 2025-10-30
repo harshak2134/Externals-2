@@ -1,0 +1,24 @@
+// Import mongoose
+const mongoose = require('mongoose');
+
+// Connect to MongoDB
+const connectDB = async () => {
+  try {
+    // Get MongoDB URI from environment variables
+    const mongoUri = process.env.MONGODB_URI || 'mongodb://localhost:27017/mean-crud-app';
+    
+    // Connect to MongoDB
+    const conn = await mongoose.connect(mongoUri, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true
+    });
+
+    console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
+    return conn;
+  } catch (error) {
+    console.error(`❌ MongoDB Connection Error: ${error.message}`);
+    process.exit(1); // Exit if connection fails
+  }
+};
+
+module.exports = connectDB;

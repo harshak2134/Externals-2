@@ -1,0 +1,21 @@
+<!-- Header -->
+<header>
+  <div class="container">
+    <h1>{{ title }}</h1>
+    <p>Simple MEAN Application - CRUD Operations with AI/ML Analytics Dashboard</p>
+  </div>
+</header>
+
+<!-- Main Container -->
+<div class="container">
+  <!-- Two Section Layout: CRUD + Dashboard -->
+  <div class="section-container">
+    
+    <!-- Section 1: CRUD Operations -->
+    <app-crud #crudComponent></app-crud>
+    
+    <!-- Section 2: Analytics Dashboard -->
+    <app-dashboard [students]="crudComponent.students"></app-dashboard>
+    
+  </div>
+</div>
